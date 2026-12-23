@@ -356,6 +356,10 @@ h1 {
     gap: 16px;
 }
 
+.quick-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .quick-tile {
     display: flex;
     flex-direction: column;
