@@ -685,6 +685,33 @@
     }, { passive: true });
     updateScrollMotion();
 
+    /* ===== SHIFT KEY SHORTCUT (ONLY WHILE HERO SHIFT BUTTON IS IN VIEW) ===== */
+    var shiftBtn = document.querySelector('.shift-key-cta');
+    var shiftRedirecting = false;
+    if (shiftBtn) {
+        window.addEventListener('keydown', function (e) {
+            if (e.key !== 'Shift' || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+            if (shiftRedirecting) return;
+            var el = e.target;
+            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+            if (!document.body.classList.contains('is-ready') || document.body.classList.contains('is-loading')) return;
+            if (document.hidden) return;
+            var r = shiftBtn.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var op = parseFloat(window.getComputedStyle(shiftBtn).opacity || '1');
+            if (r.width <= 0 || r.height <= 0 || r.top < 0 || r.bottom > vh || op <= 0.5) return;
+            shiftRedirecting = true;
+            shiftBtn.classList.add('is-pressed');
+            setTimeout(function () {
+                window.location.href = shiftBtn.href;
+            }, 140);
+        });
+        window.addEventListener('pageshow', function () {
+            shiftRedirecting = false;
+            shiftBtn.classList.remove('is-pressed');
+        });
+    }
+
     /* ===== SCROLL REVEAL TRIGGERS ===== */
     function initScrollTriggers() {
         var items = document.querySelectorAll('.reveal');

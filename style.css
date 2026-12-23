@@ -423,8 +423,17 @@ body {
     fill: #4c1d95;
 }
 
-.orb-cta.shift-key-cta:active .shift-svg {
+.orb-cta.shift-key-cta:active .shift-svg,
+.orb-cta.shift-key-cta.is-pressed .shift-svg {
     transform: translateY(2.5px) scale(0.96);
+}
+
+.orb-cta.shift-key-cta.is-pressed .orb-core.shift-key-core {
+    box-shadow: 0 0 48px rgba(232, 121, 249, 0.95), 0 0 84px rgba(168, 85, 247, 0.65);
+}
+
+.orb-cta.shift-key-cta.is-pressed .shift-arrow {
+    fill: #a855f7;
 }
 
 /* Bottom-left tiny quick links */
