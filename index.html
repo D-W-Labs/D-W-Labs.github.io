@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>D-W Labs — VH Cloud &amp; XTR</title>
-    <meta name="description" content="D-W Labs — Home of VH Cloud and XTR Arduino-based hardware aim assist.">
+    <title>D-W Labs</title>
+    <meta name="description" content="D-W Labs — Control without limits.">
     <meta name="theme-color" content="#7c3aed">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DW Labs">
     <meta property="og:title" content="D-W Labs">
-    <meta property="og:description" content="VH Cloud &amp; XTR — Fast tools built clean.">
+    <meta property="og:description" content="Control without limits.">
     <meta property="og:url" content="https://d-w-labs.github.io/">
     <meta property="og:image" content="https://d-w-labs.github.io/assets/og_banner.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -17,125 +18,294 @@
     <meta property="og:image:height" content="793">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="D-W Labs">
-    <meta name="twitter:description" content="VH Cloud &amp; XTR — Fast tools built clean.">
+    <meta name="twitter:description" content="Control without limits.">
     <meta name="twitter:image" content="https://d-w-labs.github.io/assets/og_banner.jpg">
     <link rel="icon" type="image/png" href="assets/dw_labs_logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header class="topbar">
-        <div class="shell topbar-inner">
-            <a href="./" class="brand">
-                <img src="assets/dw_labs_logo.png" alt="D-W Labs" class="brand-logo">
-                <span class="brand-name">D-W <span class="accent">Labs</span></span>
-            </a>
-            <nav class="nav" aria-label="Primary">
-                <a href="#projects">Projects</a>
-                <a href="https://d-w-labs.github.io/VHCloud/">VH Cloud</a>
-                <a href="#xtr">XTR</a>
-                <a href="https://d-w-labs.github.io/VHCloud/feedback/">Feedback</a>
-            </nav>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <!-- Minimal Cinematic Entry Screen (only DW LABS on pure black) -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <canvas id="plCanvas" class="pl-canvas"></canvas>
+        <div class="pl-flash"></div>
+        <div class="pl-word-wrap">
+            <div class="pl-halo" id="plHalo" aria-hidden="true"></div>
+            <div class="pl-word pl-ghost" aria-hidden="true">DW&nbsp;LABS</div>
+            <div class="pl-word pl-fill" id="plFillWord" aria-hidden="true">DW&nbsp;LABS</div>
         </div>
+    </div>
+
+    <!-- Continuous Vertical Dashed Editorial Guides -->
+    <div class="grid-guides" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Top Capsule Pill Navigation -->
+    <header class="topbar">
+        <nav class="pill-nav" aria-label="Primary">
+            <a href="#home" class="is-active" data-nav="home">Home</a>
+            <a href="#vhcloud" data-nav="vhcloud">VH Cloud</a>
+            <a href="#xtr" data-nav="xtr">XTR</a>
+            <a href="https://d-w-labs.github.io/VHCloud/feedback/">Feedback</a>
+        </nav>
+
+        <a href="https://d-w-labs.github.io/VHCloud/" class="pill-cta">
+            <span class="pc-label">Launch VH Cloud</span>
+            <span class="pc-icon" aria-hidden="true">↗</span>
+        </a>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="shell hero-grid">
-                <div class="hero-copy">
-                    <span class="eyebrow">DW LABS · RELEASE HUB</span>
-                    <h1>Fast tools.<br>Built clean.</h1>
-                    <p class="hero-sub">
-                        Live web and Android control for VH Cloud, alongside XTR Arduino hardware mouse-movement assist.
+        <!-- HERO: COSMIC HOOD PORTAL + WORDMARK + ORB CTA -->
+        <section id="home" class="hero">
+            <div class="hero-art-wrap" aria-hidden="true">
+                <img src="assets/cosmic_hero.jpg" alt="" class="hero-art" id="heroArt">
+                <canvas id="starCanvas" class="star-canvas"></canvas>
+                <div class="hero-aura"></div>
+                <div class="hero-fade"></div>
+            </div>
+
+            <div class="hero-content">
+                <!-- Left floating drop-cap statement -->
+                <p class="hero-drop intro">
+                    <span class="dropcap">W</span>here live config meets hardware precision and control knows no limits.
+                </p>
+
+                <!-- Center futuristic wide-tracked wordmark -->
+                <h1 class="wordmark intro intro-1" aria-label="D-W Labs">
+                    <span>D</span><span>W</span><i
+                        class="wm-gap"></i><span>L</span><span>A</span><span>B</span><span>S</span>
+                </h1>
+
+                <!-- Signature glowing concentric Shift Key CTA -->
+                <a href="https://d-w-labs.github.io/VHCloud/" class="orb-cta shift-key-cta intro intro-2"
+                    aria-label="Shift Key — Launch VH Cloud">
+                    <span class="orb-ring orb-r3"></span>
+                    <span class="orb-ring orb-r2"></span>
+                    <span class="orb-ring orb-r1"></span>
+                    <span class="orb-core shift-key-core">
+                        <svg class="shift-svg" viewBox="0 0 156 64" fill="none" aria-hidden="true">
+                            <!-- Outer keycap shell & 3D bevel facets -->
+                            <rect x="2.5" y="2.5" width="151" height="59" rx="12" fill="#e9d5ff" stroke="#160c24" stroke-width="3.2"/>
+                            <path d="M5 6.5 L15 14 M151 6.5 L141 14 M5 57.5 L15 48.5 M151 57.5 L141 48.5" stroke="#160c24" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Slight darker bottom facet for tactile keycap depth -->
+                            <path d="M15 48.5 H141 L151 57.5 H5 Z" fill="#c4b5fd" opacity="0.72"/>
+                            <!-- Raised top keycap face -->
+                            <rect x="13" y="11" width="130" height="39" rx="7" fill="#fdfaff" stroke="#160c24" stroke-width="2.8"/>
+                            <!-- Shift arrow -->
+                            <path class="shift-arrow" d="M36 20 L24 31.5 H30.5 V41 H41.5 V31.5 H48 Z" fill="#e9d5ff" stroke="#160c24" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+                            <!-- Bold SHIFT label -->
+                            <text class="shift-label" x="97" y="38.2" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="22.5" font-weight="700" letter-spacing="2" fill="#160c24">SHIFT</text>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Bottom left minimal action icons -->
+                <div class="hero-mini-links intro intro-3">
+                    <a href="https://d-w-labs.github.io/VHCloud/" title="Web Dashboard" aria-label="Web Dashboard">W</a>
+                    <a href="https://d-w-labs.github.io/VHCloud/VHCloud-online.apk" download title="Android APK"
+                        aria-label="Android APK">A</a>
+                    <a href="https://bk-net.tk/vcloud/vhlcd.exe" title="Windows Companion"
+                        aria-label="Windows Companion" rel="noopener noreferrer">P</a>
+                    <a href="https://t.me/BrAiNee" class="mini-tg" target="_blank" rel="noopener noreferrer"
+                        title="Telegram Support (@BrAiNee)" aria-label="Telegram Support @BrAiNee">
+                        <svg class="tg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M21.4 4.2L2.9 11.4c-.9.35-.88 1.65.03 1.97l4.65 1.56 1.8 5.5c.26.8 1.3.92 1.73.2l2.58-4.26 4.74 3.45c.72.52 1.75.14 1.94-.73L22.9 5.64c.2-.92-.68-1.7-1.5-1.44z"
+                                stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                            <path d="M7.6 14.9L19.8 6.8" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Right scroll cue -->
+                <a href="#about" class="scroll-cue intro intro-3">
+                    <span aria-hidden="true">↓</span>
+                    <small>Scroll to Explore</small>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3-COLUMN EDITORIAL MANIFESTO -->
+        <section id="about" class="manifesto">
+            <div class="man-grid">
+                <div class="man-col reveal">
+                    <h2>Who Are<br>We?</h2>
+                </div>
+                <div class="man-col reveal" data-delay="80">
+                    <p class="man-lead">
+                        <span class="dropcap">W</span>e build fast, minimal tools for encrypted live config control and
+                        Arduino-based hardware precision — engineered under D-W Labs.
                     </p>
-                    <div class="hero-actions">
-                        <a href="https://d-w-labs.github.io/VHCloud/" class="btn btn-primary">Launch VH Cloud</a>
-                        <a href="https://bk-net.tk/vcloud/vhlcd.exe" class="btn btn-secondary" rel="noopener noreferrer">Windows Companion</a>
-                    </div>
                 </div>
-                <div class="hero-media">
-                    <div class="banner-frame">
-                        <img src="assets/og_banner.jpg" alt="VH DW Labs banner" width="1983" height="793">
+                <div class="man-col man-right reveal" data-delay="140">
+                    <h3>Be a Part Of<br>Something<br>Fast</h3>
+                    <a href="https://bk-net.tk/vcloud/vhlcd.exe" class="double-pill" rel="noopener noreferrer">
+                        <span class="dp-left">Windows Setup</span>
+                        <span class="dp-neck" aria-hidden="true"></span>
+                        <span class="dp-right" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 ASYMMETRIC VH CLOUD EDITORIAL SPLIT -->
+        <section id="vhcloud" class="vh-section">
+            <div class="vh-slab reveal">
+                <div class="vh-text-col">
+                    <h2 class="vh-headline">
+                        NOT JUST A<br>CONFIG<br>CONSOLE
+                    </h2>
+                    <div class="vh-rule"></div>
+                    <p class="vh-desc">
+                        VH Cloud delivers real-time encrypted config sync across web, PC, and an auto-updating 2.4 MB
+                        Android APK with QR setup, pinned controls, and Undo/Redo history.
+                    </p>
+                    <div class="vh-links">
+                        <a href="https://d-w-labs.github.io/VHCloud/" class="btn-solid">Open Dashboard →</a>
+                        <a href="https://d-w-labs.github.io/VHCloud/VHCloud-online.apk" download
+                            class="btn-hair">Download APK ↓</a>
+                    </div>
+                    <div class="vh-index">01</div>
+                </div>
+
+                <!-- Right vivid cosmic live config-send panel -->
+                <div class="vh-visual-col">
+                    <div class="vh-vis-head">
+                        <span>VH CLOUD · LIVE CONFIG TX</span>
+                        <em id="vhReadout">READY</em>
+                    </div>
+                    <canvas id="vhCanvas" class="vh-canvas"
+                        aria-label="Interactive VH Cloud live config transmission"></canvas>
+                    <div class="tx-payload" id="txPayload">PACKET · READY</div>
+
+                    <div class="tx-controls">
+                        <label class="tx-slider">
+                            <span class="tx-k">CH-1 <b id="txAVal">40%</b></span>
+                            <input id="txA" type="range" min="0" max="100" value="40" aria-label="Channel 1">
+                        </label>
+                        <label class="tx-slider">
+                            <span class="tx-k">CH-2 <b id="txBVal">65%</b></span>
+                            <input id="txB" type="range" min="0" max="100" value="65" aria-label="Channel 2">
+                        </label>
+                        <label class="tx-slider">
+                            <span class="tx-k">CH-3 <b id="txCVal">50%</b></span>
+                            <input id="txC" type="range" min="0" max="100" value="50" aria-label="Channel 3">
+                        </label>
+                        <button type="button" id="txSendBtn" class="tx-send">SEND →</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="section">
-            <div class="shell">
-                <div class="section-head">
-                    <h2>Core Projects</h2>
+        <!-- 02 COSMIC XTR [BETA] SHOWCASE -->
+        <section id="xtr" class="xtr-section">
+            <div class="xtr-head reveal">
+                <h2 class="xtr-poem">
+                    <span class="dropcap">W</span>e Push Precision<br>Beyond Software.
+                </h2>
+            </div>
+
+            <div class="xtr-showcase">
+                <div class="xtr-art-box reveal">
+                    <img src="assets/xtr_cosmic.jpg" alt="XTR precision hardware visual" class="xtr-art">
+                    <canvas id="xtrCanvas" class="xtr-overlay" aria-label="Interactive XTR tracking overlay"></canvas>
+                    <span class="xtr-readout" id="xtrReadout">ΔX +00 · ΔY +00</span>
+                    <span class="xtr-hint" id="xtrHint">Hover to test smooth lock-on</span>
                 </div>
 
-                <div class="projects-grid">
-                    <article class="panel panel-featured">
-                        <div class="panel-top">
-                            <span class="tag tag-live">01 · LIVE</span>
-                            <span class="meta-mono">WEB · ANDROID · WIN</span>
-                        </div>
-                        <h3>VH Cloud</h3>
-                        <p class="panel-desc">
-                            Real-time MQTT tuning console with instant Online &amp; Cloud profile sync, global search, pinned controls, and Undo/Redo history.
-                        </p>
-                        <ul class="spec-list">
-                            <li>Auto-updating 2.4 MB Android APK with built-in QR scan</li>
-                            <li>Direct browser access with zero install required</li>
-                            <li>One-tap switch to the classic default theme</li>
-                        </ul>
-                        <div class="panel-actions">
-                            <a href="https://d-w-labs.github.io/VHCloud/" class="btn btn-primary">Open Dashboard</a>
-                            <a href="https://d-w-labs.github.io/VHCloud/VHCloud-online.apk" download class="btn btn-secondary">Download APK</a>
-                            <a href="https://bk-net.tk/vcloud/vhlcd.exe" class="btn btn-ghost" rel="noopener noreferrer">Desktop Package</a>
-                        </div>
-                    </article>
-
-                    <article id="xtr" class="panel">
-                        <div class="panel-top">
-                            <span class="tag">02 · HARDWARE</span>
-                            <span class="meta-mono">ARDUINO · USB HID</span>
-                        </div>
+                <div class="xtr-copy reveal" data-delay="100">
+                    <div class="xtr-title-row">
+                        <span class="xtr-num">02</span>
                         <h3>XTR</h3>
-                        <p class="panel-desc">
-                            Arduino-based mouse-movement aim assist engineered for smooth, hardware-level USB HID input control.
-                        </p>
-                        <ul class="spec-list">
-                            <li>Hardware mouse movement via Arduino board</li>
-                            <li>Designed for responsive, consistent tracking feel</li>
-                            <li>Built and maintained under D-W Labs</li>
-                        </ul>
-                        <div class="panel-actions">
-                            <a href="https://d-w-labs.github.io/VHCloud/feedback/" class="btn btn-secondary">Request Access / Feedback</a>
-                        </div>
-                    </article>
+                        <span class="beta-badge">Beta</span>
+                    </div>
+                    <p>
+                        Arduino-based mouse-movement aim assist engineered for smooth, consistent hardware-level USB HID
+                        control.
+                    </p>
+                    <ul class="xtr-specs">
+                        <li>Hardware mouse movement via Arduino board</li>
+                        <li>Tuned for responsive, smooth tracking feel</li>
+                        <li>Active beta maintained under D-W Labs</li>
+                    </ul>
+                    <a href="https://d-w-labs.github.io/VHCloud/feedback/" class="double-pill">
+                        <span class="dp-left">Request Access</span>
+                        <span class="dp-neck" aria-hidden="true"></span>
+                        <span class="dp-right" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section class="section section-compact">
-            <div class="shell">
-                <div class="quick-grid quick-grid-2">
-                    <a href="https://bk-net.tk/vcloud/vhlcd.exe" class="quick-tile" rel="noopener noreferrer">
-                        <span class="quick-label">WINDOWS</span>
-                        <strong>VH Desktop Package</strong>
-                        <span class="quick-sub">Direct download for PC setup</span>
-                    </a>
-                    <a href="https://d-w-labs.github.io/VHCloud/feedback/" class="quick-tile">
-                        <span class="quick-label">SUPPORT</span>
-                        <strong>Feedback &amp; Bug Reports</strong>
-                        <span class="quick-sub">Report issues or drop new ideas</span>
-                    </a>
-                </div>
+        <!-- DIRECT LINKS -->
+        <section id="downloads" class="dl-section">
+            <div class="dl-list reveal">
+                <a href="https://bk-net.tk/vcloud/vhlcd.exe" class="dl-row" rel="noopener noreferrer">
+                    <span class="dl-n">01</span>
+                    <span class="dl-t">VH Desktop Package</span>
+                    <span class="dl-d">Direct Windows companion setup</span>
+                    <span class="dl-go">↗</span>
+                </a>
+                <a href="https://d-w-labs.github.io/VHCloud/VHCloud-online.apk" download class="dl-row">
+                    <span class="dl-n">02</span>
+                    <span class="dl-t">VH Cloud Android APK</span>
+                    <span class="dl-d">2.4 MB auto-updating app with QR scanner</span>
+                    <span class="dl-go">↓</span>
+                </a>
+                <a href="https://d-w-labs.github.io/VHCloud/feedback/" class="dl-row">
+                    <span class="dl-n">03</span>
+                    <span class="dl-t">Feedback &amp; Bug Reports</span>
+                    <span class="dl-d">Report issues, request beta access, or drop ideas</span>
+                    <span class="dl-go">→</span>
+                </a>
+                <a href="https://t.me/BrAiNee" class="dl-row dl-row-tg" target="_blank" rel="noopener noreferrer">
+                    <span class="dl-n">04</span>
+                    <span class="dl-t dl-tg-label">
+                        <svg class="tg-icon tg-neon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M21.4 4.2L2.9 11.4c-.9.35-.88 1.65.03 1.97l4.65 1.56 1.8 5.5c.26.8 1.3.92 1.73.2l2.58-4.26 4.74 3.45c.72.52 1.75.14 1.94-.73L22.9 5.64c.2-.92-.68-1.7-1.5-1.44z"
+                                stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                            <path d="M7.6 14.9L19.8 6.8" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                        Telegram Support
+                    </span>
+                    <span class="dl-d">Direct support &amp; inquiries via @BrAiNee</span>
+                    <span class="dl-go">↗</span>
+                </a>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="shell footer-inner">
-            <span>&copy; 2027 D-W Labs &middot; BrAiNee. All rights reserved.</span>
-            <div class="footer-links">
-                <a href="https://d-w-labs.github.io/VHCloud/">VH Cloud</a>
-                <a href="https://d-w-labs.github.io/VHCloud/feedback/">Feedback</a>
-            </div>
+        <div class="footer-copy">
+            <span class="fc-top">&copy; 2027 D-W Labs</span>
+            <span class="fc-sub"><a href="https://t.me/BrAiNee" target="_blank" rel="noopener noreferrer">BrAiNee</a>. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://d-w-labs.github.io/VHCloud/">VH Cloud</a>
+            <a href="https://d-w-labs.github.io/VHCloud/feedback/">Feedback</a>
+            <a href="https://t.me/BrAiNee" class="footer-tg" target="_blank" rel="noopener noreferrer"
+                aria-label="Telegram Support @BrAiNee">
+                <svg class="tg-icon tg-neon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M21.4 4.2L2.9 11.4c-.9.35-.88 1.65.03 1.97l4.65 1.56 1.8 5.5c.26.8 1.3.92 1.73.2l2.58-4.26 4.74 3.45c.72.52 1.75.14 1.94-.73L22.9 5.64c.2-.92-.68-1.7-1.5-1.44z"
+                        stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                    <path d="M7.6 14.9L19.8 6.8" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+                </svg>
+                <span>BrAiNee</span>
+            </a>
         </div>
     </footer>
+
+    <script src="fx.js"></script>
 </body>
+
 </html>
