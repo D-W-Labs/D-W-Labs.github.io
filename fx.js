@@ -633,6 +633,7 @@
     var scrollProgress = document.getElementById('scrollProgress');
     var wordmarkEl = document.querySelector('.wordmark');
     var orbEl = document.querySelector('.orb-cta');
+    var shiftCueEl = document.querySelector('.shift-cue');
     var heroEl = document.getElementById('home');
     var xtrArtEl = document.querySelector('.xtr-art');
     var xtrBoxEl = document.querySelector('.xtr-art-box');
@@ -662,6 +663,10 @@
                 orbEl.style.transform = 'translate3d(0,' + (-hp * 78).toFixed(1) + 'px,0) scale(' + (1 - hp * 0.14).toFixed(3) + ')';
                 orbEl.style.opacity = (1 - hp * 1.25).toFixed(3);
             }
+            if (shiftCueEl) {
+                shiftCueEl.style.transform = 'translate3d(0,' + (-hp * 72).toFixed(1) + 'px,0)';
+                shiftCueEl.style.opacity = Math.max(0, 1 - hp * 2.2).toFixed(3);
+            }
             if (heroArt) {
                 heroArt.style.filter = 'brightness(' + (0.95 - hp * 0.25).toFixed(3) + ') contrast(1.06) saturate(1.12)';
             }
@@ -685,10 +690,63 @@
     }, { passive: true });
     updateScrollMotion();
 
-    /* ===== SHIFT KEY SHORTCUT (ONLY WHILE HERO SHIFT BUTTON IS IN VIEW) ===== */
+    /* ===== TACTILE KEY SOUND + SHIFT KEY SHORTCUT ===== */
+    var keyAudioCtx = null;
+    function playKeyClick() {
+        try {
+            if (navigator.vibrate) navigator.vibrate(14);
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!keyAudioCtx) keyAudioCtx = new AC();
+            if (keyAudioCtx.state === 'suspended') keyAudioCtx.resume();
+            var t = keyAudioCtx.currentTime;
+
+            // Soft low bottom-out thock
+            var osc = keyAudioCtx.createOscillator();
+            var og = keyAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(190, t);
+            osc.frequency.exponentialRampToValueAtTime(68, t + 0.042);
+            og.gain.setValueAtTime(0.085, t);
+            og.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
+            osc.connect(og); og.connect(keyAudioCtx.destination);
+            osc.start(t); osc.stop(t + 0.05);
+
+            // Crisp muted switch click transient
+            var len = Math.floor(keyAudioCtx.sampleRate * 0.016);
+            var buf = keyAudioCtx.createBuffer(1, len, keyAudioCtx.sampleRate);
+            var data = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            var noise = keyAudioCtx.createBufferSource();
+            noise.buffer = buf;
+            var bp = keyAudioCtx.createBiquadFilter();
+            bp.type = 'bandpass'; bp.frequency.value = 1950; bp.Q.value = 1.6;
+            var ng = keyAudioCtx.createGain();
+            ng.gain.setValueAtTime(0.09, t);
+            ng.gain.exponentialRampToValueAtTime(0.001, t + 0.016);
+            noise.connect(bp); bp.connect(ng); ng.connect(keyAudioCtx.destination);
+            noise.start(t);
+        } catch (err) { /* ignore blocked audio policies */ }
+    }
+
     var shiftBtn = document.querySelector('.shift-key-cta');
     var shiftRedirecting = false;
+    function fireShiftRedirect() {
+        if (shiftRedirecting || !shiftBtn) return;
+        shiftRedirecting = true;
+        shiftBtn.classList.add('is-pressed');
+        playKeyClick();
+        setTimeout(function () {
+            window.location.href = shiftBtn.href;
+        }, 140);
+    }
+
     if (shiftBtn) {
+        shiftBtn.addEventListener('click', function (e) {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            fireShiftRedirect();
+        });
         window.addEventListener('keydown', function (e) {
             if (e.key !== 'Shift' || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
             if (shiftRedirecting) return;
@@ -700,11 +758,7 @@
             var vh = window.innerHeight || document.documentElement.clientHeight;
             var op = parseFloat(window.getComputedStyle(shiftBtn).opacity || '1');
             if (r.width <= 0 || r.height <= 0 || r.top < 0 || r.bottom > vh || op <= 0.5) return;
-            shiftRedirecting = true;
-            shiftBtn.classList.add('is-pressed');
-            setTimeout(function () {
-                window.location.href = shiftBtn.href;
-            }, 140);
+            fireShiftRedirect();
         });
         window.addEventListener('pageshow', function () {
             shiftRedirecting = false;

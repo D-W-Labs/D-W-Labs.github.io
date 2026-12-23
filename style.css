@@ -436,6 +436,35 @@ body {
     fill: #a855f7;
 }
 
+/* Subtle keyboard cue below Shift keycap (hidden on touch-only phones) */
+.shift-cue {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(233, 213, 255, 0.62);
+    text-shadow: 0 2px 12px rgba(6, 5, 8, 0.9);
+    user-select: none;
+}
+
+.shift-cue b {
+    color: #f5d0fe;
+    font-weight: 700;
+    animation: shiftCueGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes shiftCueGlow {
+    0%, 100% { text-shadow: 0 0 6px rgba(232, 121, 249, 0.35); opacity: 0.78; }
+    50% { text-shadow: 0 0 14px rgba(232, 121, 249, 0.95); opacity: 1; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .shift-cue {
+        display: none;
+    }
+}
+
 /* Bottom-left tiny quick links */
 .hero-mini-links {
     position: absolute;

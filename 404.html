@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 — D-W Labs</title>
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/assets/dw_labs_logo.png">
+    <style>
+        @font-face {
+            font-family: 'Space Grotesk';
+            font-weight: 500;
+            font-display: swap;
+            src: url("/assets/fonts/fe0129f3.woff2") format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            font-display: swap;
+            src: url("/assets/fonts/fe0129f3.woff2") format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Space Mono';
+            font-weight: 400;
+            font-display: swap;
+            src: url("/assets/fonts/b3643952.woff2") format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Space Mono';
+            font-weight: 700;
+            font-display: swap;
+            src: url("/assets/fonts/7d61b5c2.woff2") format('woff2');
+        }
+
+        :root {
+            --bg: #040308;
+            --text: #f7f5fc;
+            --soft: rgba(238, 232, 250, 0.72);
+            --muted: rgba(205, 196, 224, 0.5);
+            --line: rgba(255, 255, 255, 0.14);
+            --pink: #e879f9;
+            --violet: #a855f7;
+            --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --mono: 'Space Mono', Consolas, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100dvh;
+        }
+
+        /* Faint starfield canvas */
+        #stars404 {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient violet-magenta nebula glow */
+        .nebula {
+            position: fixed;
+            left: 50%;
+            top: 46%;
+            width: min(86vw, 760px);
+            height: min(62vh, 520px);
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.24) 0%, rgba(232, 121, 249, 0.08) 38%, rgba(4, 3, 8, 0) 72%);
+            filter: blur(28px);
+            pointer-events: none;
+            z-index: 0;
+            animation: nebulaBreathe 6s ease-in-out infinite;
+        }
+
+        @keyframes nebulaBreathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.78; }
+            50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+        }
+
+        /* Signature vertical dashed editorial guides */
+        .grid-guides {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: 26% 48% 26%;
+        }
+
+        .grid-guides span {
+            border-right: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .grid-guides span:last-child {
+            border-right: none;
+        }
+
+        /* Minimal top bar */
+        .topbar {
+            position: relative;
+            z-index: 10;
+            padding: calc(22px + env(safe-area-inset-top, 0px)) calc(44px + env(safe-area-inset-right, 0px)) 0 calc(44px + env(safe-area-inset-left, 0px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 16px 6px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: rgba(12, 9, 18, 0.45);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: #fff;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .brand-pill:hover {
+            background: rgba(232, 121, 249, 0.16);
+            border-color: rgba(245, 208, 254, 0.9);
+        }
+
+        .brand-pill img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .status-tag {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(233, 213, 255, 0.62);
+        }
+
+        /* Center stage */
+        main {
+            position: relative;
+            z-index: 5;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        .kicker {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: riseIn 0.65s cubic-bezier(.16, 1, .3, 1) 0.06s forwards;
+        }
+
+        .code-wrap {
+            position: relative;
+            user-select: none;
+            line-height: 0.9;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: riseIn 0.8s cubic-bezier(.16, 1, .3, 1) 0.14s forwards;
+        }
+
+        .code-404 {
+            font-size: clamp(6rem, 22vw, 15rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding-left: 0.12em;
+            margin: 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f5d0fe 48%, rgba(168, 85, 247, 0.62) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .code-ghost {
+            position: absolute;
+            inset: 0;
+            font-size: clamp(6rem, 22vw, 15rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding-left: 0.12em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(245, 208, 254, 0.22);
+            transform: translate(0, 12px) scale(1.03);
+            pointer-events: none;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: riseIn 0.75s cubic-bezier(.16, 1, .3, 1) 0.22s forwards;
+        }
+
+        .lead {
+            margin: 0 0 34px;
+            max-width: 42ch;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--soft);
+            opacity: 0;
+            animation: riseIn 0.75s cubic-bezier(.16, 1, .3, 1) 0.3s forwards;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            opacity: 0;
+            animation: riseIn 0.75s cubic-bezier(.16, 1, .3, 1) 0.38s forwards;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: #f5f2fc;
+            color: #120d1b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 30px rgba(232, 121, 249, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-home:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 0 42px rgba(232, 121, 249, 0.65);
+        }
+
+        .btn-vh {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(12, 9, 18, 0.45);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+        }
+
+        .btn-vh:hover {
+            border-color: rgba(245, 208, 254, 0.85);
+            background: rgba(168, 85, 247, 0.18);
+            transform: translateY(-2px);
+        }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Matching 2-line footer + Telegram blue pill */
+        .footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid var(--line);
+            padding: 22px calc(44px + env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) calc(44px + env(safe-area-inset-left, 0px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            line-height: 1.45;
+        }
+
+        .fc-top {
+            color: rgba(238, 232, 250, 0.78);
+            font-weight: 500;
+        }
+
+        .fc-sub {
+            font-size: 12.5px;
+        }
+
+        .fc-sub a {
+            color: #e9d5ff;
+            text-decoration: none;
+        }
+
+        .fc-sub a:hover {
+            color: #fff;
+        }
+
+        .footer-tg {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(42, 171, 238, 0.5);
+            background: rgba(34, 158, 217, 0.12);
+            color: #e0f2fe;
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            box-shadow: 0 0 18px rgba(42, 171, 238, 0.22), inset 0 0 12px rgba(34, 158, 217, 0.14);
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+        }
+
+        .footer-tg:hover {
+            border-color: #7dd3fc;
+            background: rgba(42, 171, 238, 0.24);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(42, 171, 238, 0.52);
+            transform: translateY(-1px);
+        }
+
+        .tg-icon {
+            width: 15px;
+            height: 15px;
+            color: #2AABEE;
+            filter: drop-shadow(0 0 6px rgba(42, 171, 238, 0.85));
+            display: block;
+        }
+
+        @media (max-width: 920px) {
+            .grid-guides {
+                display: none;
+            }
+
+            .topbar {
+                padding-left: calc(18px + env(safe-area-inset-left, 0px));
+                padding-right: calc(18px + env(safe-area-inset-right, 0px));
+            }
+
+            .footer {
+                padding-left: calc(20px + env(safe-area-inset-left, 0px));
+                padding-right: calc(20px + env(safe-area-inset-right, 0px));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .kicker,
+            .code-wrap,
+            h2,
+            .lead,
+            .actions {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="stars404" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="grid-guides" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <header class="topbar">
+        <a href="/" class="brand-pill">
+            <img src="/assets/dw_labs_logo.png" alt="D-W Labs">
+            <span>D-W Labs</span>
+        </a>
+        <span class="status-tag">Route not found</span>
+    </header>
+
+    <main>
+        <div class="kicker">Error · Signal Lost</div>
+        <div class="code-wrap" aria-hidden="true">
+            <div class="code-ghost">404</div>
+            <h1 class="code-404">404</h1>
+        </div>
+        <h2>You drifted past the portal.</h2>
+        <p class="lead">
+            The page you're looking for doesn't exist or was moved. Jump back to D-W Labs or head straight into VH Cloud.
+        </p>
+        <div class="actions">
+            <a href="/" class="btn-home">← Back to D-W Labs</a>
+            <a href="https://d-w-labs.github.io/VHCloud/" class="btn-vh">Open VH Cloud ↗</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-copy">
+            <span class="fc-top">&copy; 2027 D-W Labs</span>
+            <span class="fc-sub"><a href="https://t.me/BrAiNee" target="_blank" rel="noopener noreferrer">BrAiNee</a>. All rights reserved.</span>
+        </div>
+        <a href="https://t.me/BrAiNee" class="footer-tg" target="_blank" rel="noopener noreferrer"
+            aria-label="Telegram Support BrAiNee">
+            <svg class="tg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.4 4.2L2.9 11.4c-.9.35-.88 1.65.03 1.97l4.65 1.56 1.8 5.5c.26.8 1.3.92 1.73.2l2.58-4.26 4.74 3.45c.72.52 1.75.14 1.94-.73L22.9 5.64c.2-.92-.68-1.7-1.5-1.44z"
+                    stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M7.6 14.9L19.8 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>BrAiNee</span>
+        </a>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+            var c = document.getElementById('stars404');
+            if (!c) return;
+            var ctx = c.getContext('2d');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var stars = [];
+            for (var i = 0; i < 90; i++) {
+                stars.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    r: 0.6 + Math.random() * 1.5,
+                    sp: 0.00012 + Math.random() * 0.00028,
+                    ph: Math.random() * Math.PI * 2,
+                    hot: Math.random() > 0.65
+                });
+            }
+            var t = 0;
+            function draw() {
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var w = window.innerWidth, h = window.innerHeight;
+                if (c.width !== w * dpr || c.height !== h * dpr) {
+                    c.width = w * dpr;
+                    c.height = h * dpr;
+                }
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, w, h);
+                t += 0.022;
+                for (var i = 0; i < stars.length; i++) {
+                    var s = stars[i];
+                    if (!reduce) {
+                        s.y -= s.sp;
+                        if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+                    }
+                    var a = 0.22 + (Math.sin(t * 1.6 + s.ph) + 1) * 0.34;
+                    ctx.fillStyle = s.hot ? 'rgba(245,208,254,' + a.toFixed(3) + ')' : 'rgba(255,255,255,' + a.toFixed(3) + ')';
+                    ctx.beginPath();
+                    ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                if (!reduce) requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+    </script>
+</body>
+
+</html>
