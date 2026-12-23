@@ -1214,26 +1214,6 @@ body {
     transform: translateY(-1px);
 }
 
-/* ===== SCROLL PROGRESS HAIRLINE ===== */
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    z-index: 90;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.scroll-progress span {
-    display: block;
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #7c3aed, #e879f9, #ffffff);
-    box-shadow: 0 0 12px rgba(232, 121, 249, 0.85);
-}
-
 /* ===== MINIMAL RIGHT-EDGE SECTION RAIL (DESKTOP) ===== */
 .section-rail {
     position: fixed;

@@ -642,8 +642,7 @@
         drawXtr();
     }
 
-    /* ===== CONTINUOUS SCROLL PROGRESS + PARALLAX MOTIONS ===== */
-    var scrollProgress = document.getElementById('scrollProgress');
+    /* ===== CONTINUOUS SCROLL PARALLAX MOTIONS ===== */
     var wordmarkEl = document.querySelector('.wordmark');
     var orbEl = document.querySelector('.orb-cta');
     var shiftCueEl = document.querySelector('.shift-cue');
@@ -656,12 +655,6 @@
         scrollTick = false;
         var sy = window.scrollY;
         var vh = window.innerHeight || 1;
-        var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-
-        // Top glowing progress beam
-        if (scrollProgress) {
-            scrollProgress.style.width = Math.min(100, (sy / maxScroll) * 100).toFixed(2) + '%';
-        }
 
         if (reduceMotion || previewNoAnim) return;
 
