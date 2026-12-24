@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Valorant Crosshair Codes — D-W Labs</title>
+    <meta name="description" content="Copy pro Valorant crosshair codes, import any profile string, preview on map-toned backgrounds, tweak live, and export crisp PNGs.">
+    <meta name="theme-color" content="#7c3aed">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DW Labs">
+    <meta property="og:title" content="Valorant Crosshair Codes — D-W Labs">
+    <meta property="og:description" content="Live Valorant crosshair builder & pro code library.">
+    <meta property="og:url" content="https://d-w-labs.github.io/crosshair/">
+    <link rel="icon" type="image/png" href="../assets/dw_labs_logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="grid-guides" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <header class="topbar">
+        <nav class="pill-nav" aria-label="Primary">
+            <a href="../" class="nav-home">← D-W Labs</a>
+            <a href="#studio" class="is-active" data-nav="studio">Studio</a>
+            <a href="#presets" data-nav="presets">Codes</a>
+            <a href="#how" data-nav="how">Import</a>
+        </nav>
+
+        <a href="https://d-w-labs.github.io/VHCloud/" class="pill-cta">
+            <span class="pc-label">VH Cloud</span>
+            <span class="pc-icon" aria-hidden="true">↗</span>
+        </a>
+    </header>
+
+    <main>
+        <!-- HEADER -->
+        <section class="intro">
+            <div class="kicker">D-W Labs Utility · Valorant</div>
+            <h1>Crosshair Codes</h1>
+            <p class="lead">
+                Live Valorant crosshair studio and verified pro codes. Paste any profile string to preview it instantly, tweak every pixel, or copy straight into the game.
+            </p>
+        </section>
+
+        <!-- STUDIO: LIVE PREVIEW + CONTROLS -->
+        <section id="studio" class="studio">
+            <div class="studio-left">
+                <div class="stage-wrap">
+                    <div class="stage-top">
+                        <span class="stage-tag" id="stageName">TenZ</span>
+                        <div class="zoom-group" role="group" aria-label="Preview zoom">
+                            <button type="button" data-zoom="1">1×</button>
+                            <button type="button" data-zoom="3" class="is-active">3×</button>
+                            <button type="button" data-zoom="5">5×</button>
+                        </div>
+                    </div>
+
+                    <div class="stage" id="stage" data-bg="void">
+                        <canvas id="previewCanvas" width="360" height="360" aria-label="Live Valorant crosshair preview"></canvas>
+                        <span class="stage-hint" id="stageMeta">CYAN · 3×</span>
+                    </div>
+
+                    <div class="bg-row" role="group" aria-label="Background surface">
+                        <button type="button" class="bg-swatch is-active" data-bg="void" title="Dark Void" style="--sw:#0b0714"></button>
+                        <button type="button" class="bg-swatch" data-bg="sky" title="Ascent Sky" style="--sw:#6aa3cf"></button>
+                        <button type="button" class="bg-swatch" data-bg="sand" title="Bind Sand" style="--sw:#c9a97c"></button>
+                        <button type="button" class="bg-swatch" data-bg="slate" title="Icebox Slate" style="--sw:#49596b"></button>
+                        <button type="button" class="bg-swatch" data-bg="moss" title="Lotus Moss" style="--sw:#4f6b56"></button>
+                        <button type="button" class="bg-swatch" data-bg="bright" title="Bright Wall" style="--sw:#d9dce3"></button>
+                    </div>
+                </div>
+
+                <!-- CODE IMPORT / EXPORT BAR -->
+                <div class="code-box">
+                    <label for="codeField" class="code-label">Profile Code</label>
+                    <div class="code-row">
+                        <input id="codeField" type="text" spellcheck="false" autocomplete="off" aria-label="Valorant crosshair profile code">
+                        <button type="button" id="btnImport" class="btn-ghost">Import</button>
+                        <button type="button" id="btnCopy" class="btn-solid">Copy</button>
+                    </div>
+                    <div class="code-actions">
+                        <button type="button" id="btnPng" class="txt-btn">Save PNG ↓</button>
+                        <button type="button" id="btnRandom" class="txt-btn">Randomize</button>
+                        <button type="button" id="btnReset" class="txt-btn">Reset</button>
+                        <span class="code-msg" id="codeMsg" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="controls" aria-label="Crosshair settings">
+                <div class="ctrl-group">
+                    <div class="ctrl-head">
+                        <h3>Color</h3>
+                        <span class="mono-val" id="colorLabel">Cyan</span>
+                    </div>
+                    <div class="color-row" id="colorSwatches">
+                        <button type="button" class="c-dot" data-c="0" title="White" style="--c:#ffffff"></button>
+                        <button type="button" class="c-dot" data-c="1" title="Green" style="--c:#00ff00"></button>
+                        <button type="button" class="c-dot" data-c="2" title="Yellow Green" style="--c:#7fff00"></button>
+                        <button type="button" class="c-dot" data-c="3" title="Green Yellow" style="--c:#dfff00"></button>
+                        <button type="button" class="c-dot" data-c="4" title="Yellow" style="--c:#ffff00"></button>
+                        <button type="button" class="c-dot is-active" data-c="5" title="Cyan" style="--c:#00ffff"></button>
+                        <button type="button" class="c-dot" data-c="6" title="Pink" style="--c:#ff00ff"></button>
+                        <button type="button" class="c-dot" data-c="7" title="Red" style="--c:#ff0000"></button>
+                        <label class="c-custom" title="Custom hex color">
+                            <input id="customColor" type="color" value="#e879f9" aria-label="Custom crosshair color">
+                            <span>HEX</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="ctrl-group">
+                    <div class="ctrl-head">
+                        <h3>Outlines</h3>
+                        <label class="switch"><input type="checkbox" id="h" checked><span></span></label>
+                    </div>
+                    <div class="sliders">
+                        <label class="sl"><span>Opacity <b data-out="o">0.5</b></span><input id="o" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+                        <label class="sl"><span>Thickness <b data-out="t">1</b></span><input id="t" type="range" min="1" max="6" step="1" value="1"></label>
+                    </div>
+                </div>
+
+                <div class="ctrl-group">
+                    <div class="ctrl-head">
+                        <h3>Center Dot</h3>
+                        <label class="switch"><input type="checkbox" id="d"><span></span></label>
+                    </div>
+                    <div class="sliders">
+                        <label class="sl"><span>Opacity <b data-out="a">1</b></span><input id="a" type="range" min="0" max="1" step="0.05" value="1"></label>
+                        <label class="sl"><span>Thickness <b data-out="z">2</b></span><input id="z" type="range" min="1" max="6" step="1" value="2"></label>
+                    </div>
+                </div>
+
+                <div class="ctrl-group">
+                    <div class="ctrl-head">
+                        <h3>Inner Lines</h3>
+                        <label class="switch"><input type="checkbox" id="inOn" checked><span></span></label>
+                    </div>
+                    <div class="sliders">
+                        <label class="sl"><span>Opacity <b data-out="inA">1</b></span><input id="inA" type="range" min="0" max="1" step="0.05" value="1"></label>
+                        <label class="sl"><span>Length <b data-out="inL">4</b></span><input id="inL" type="range" min="0" max="20" step="1" value="4"></label>
+                        <label class="sl"><span>Vert. Len <b data-out="inV">4</b></span><input id="inV" type="range" min="0" max="20" step="1" value="4"></label>
+                        <label class="sl"><span>Thickness <b data-out="inT">2</b></span><input id="inT" type="range" min="0" max="10" step="1" value="2"></label>
+                        <label class="sl"><span>Offset <b data-out="inO">2</b></span><input id="inO" type="range" min="0" max="20" step="1" value="2"></label>
+                    </div>
+                </div>
+
+                <div class="ctrl-group">
+                    <div class="ctrl-head">
+                        <h3>Outer Lines</h3>
+                        <label class="switch"><input type="checkbox" id="outOn"><span></span></label>
+                    </div>
+                    <div class="sliders">
+                        <label class="sl"><span>Opacity <b data-out="outA">0.35</b></span><input id="outA" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+                        <label class="sl"><span>Length <b data-out="outL">2</b></span><input id="outL" type="range" min="0" max="10" step="1" value="2"></label>
+                        <label class="sl"><span>Thickness <b data-out="outT">2</b></span><input id="outT" type="range" min="0" max="10" step="1" value="2"></label>
+                        <label class="sl"><span>Offset <b data-out="outO">10</b></span><input id="outO" type="range" min="0" max="40" step="1" value="10"></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRESET CODES LIBRARY -->
+        <section id="presets" class="presets">
+            <div class="presets-head">
+                <div>
+                    <div class="kicker">Library · One-Click Copy</div>
+                    <h2>Pro &amp; Popular Codes</h2>
+                </div>
+                <div class="filter-bar">
+                    <input id="searchInput" class="search-input" type="search" placeholder="Search player or style…" aria-label="Search crosshair codes">
+                    <div class="filter-pills" role="group" aria-label="Filter category">
+                        <button type="button" data-cat="all" class="is-active">All</button>
+                        <button type="button" data-cat="pro">Pro</button>
+                        <button type="button" data-cat="dot">Dot</button>
+                        <button type="button" data-cat="cross">Cross</button>
+                        <button type="button" data-cat="fun">Fun</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preset-list" id="presetList"></div>
+        </section>
+
+        <!-- HOW TO IMPORT -->
+        <section id="how" class="how">
+            <div class="how-grid">
+                <div class="how-item">
+                    <span class="how-n">01</span>
+                    <h3>Copy a code</h3>
+                    <p>Click <b>Copy</b> on any pro preset or tweak your own crosshair inside the studio above.</p>
+                </div>
+                <div class="how-item">
+                    <span class="how-n">02</span>
+                    <h3>Open Valorant</h3>
+                    <p>Go to <b>Settings → Crosshair → Import Profile Code</b> (the down-arrow icon).</p>
+                </div>
+                <div class="how-item">
+                    <span class="how-n">03</span>
+                    <h3>Paste &amp; save</h3>
+                    <p>Paste the code, hit <b>Import</b>, and it loads instantly into your active profile.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-copy">
+            <span class="fc-top">&copy; 2027 D-W Labs</span>
+            <span class="fc-sub"><a href="https://t.me/BrAiNee" target="_blank" rel="noopener noreferrer">BrAiNee</a>. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+            <a href="../">D-W Labs</a>
+            <a href="https://d-w-labs.github.io/VHCloud/">VH Cloud</a>
+            <a href="https://t.me/BrAiNee" class="footer-tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram Support BrAiNee">
+                <svg class="tg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M21.4 4.2L2.9 11.4c-.9.35-.88 1.65.03 1.97l4.65 1.56 1.8 5.5c.26.8 1.3.92 1.73.2l2.58-4.26 4.74 3.45c.72.52 1.75.14 1.94-.73L22.9 5.64c.2-.92-.68-1.7-1.5-1.44z"
+                        stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                    <path d="M7.6 14.9L19.8 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>BrAiNee</span>
+            </a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
