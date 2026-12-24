@@ -24,6 +24,12 @@
         { name: 'f0rsakeN', cat: 'dot', tag: 'Pro · Green Dot', code: '0;P;c;1;o;1;d;1;0b;0;1b;0' },
         { name: 'Cyan Precision', cat: 'dot', tag: 'Dot · Minimal', code: '0;P;c;5;h;0;d;1;z;2;0b;0;1b;0' },
         { name: 'D-W Violet', cat: 'cross', tag: 'Custom · Magenta', code: '0;P;c;8;u;E879F9FF;b;1;h;0;f;0;0l;4;0o;1;0t;2;0a;1;1b;0' },
+        { name: 'Cyan Ring', cat: 'circle', tag: 'Circle · Bold Cyan', code: '0;P;c;5;h;0;f;0;0t;6;0l;2;0o;2;0a;1;0f;0;1b;0' },
+        { name: 'White Ring', cat: 'circle', tag: 'Circle · Clean Ring', code: '0;P;c;0;h;0;f;0;0t;4;0l;1;0o;1;0a;1;0f;0;1b;0' },
+        { name: 'Layered Circle', cat: 'circle', tag: 'Circle · Dual Ring', code: '0;P;c;5;h;0;0t;1;0l;1;0o;2;0a;1;1t;3;1l;1;1o;3;1a;1' },
+        { name: 'Neon Green Ring', cat: 'circle', tag: 'Circle · Hollow', code: '0;P;c;1;h;0;f;0;0t;5;0l;1;0o;2;0a;1;0f;0;1b;0' },
+        { name: 'Pink Ring', cat: 'circle', tag: 'Circle · Outlined', code: '0;P;c;6;h;1;o;1;t;1;f;0;0t;4;0l;1;0o;2;0a;1;0f;0;1b;0' },
+        { name: 'Violet Ring', cat: 'circle', tag: 'Circle · D-W Custom', code: '0;P;c;8;u;E879F9FF;b;1;h;0;f;0;0t;5;0l;1;0o;2;0a;1;0f;0;1b;0' },
         { name: 'Flower', cat: 'fun', tag: 'Fun · Pink Petal', code: '0;P;c;8;u;FF96AFFF;h;0;b;1;0t;1;0l;5;0o;1;0a;1;0f;0;1t;3;1o;3;1a;1;1m;0;1f;0' },
         { name: 'Hollow Square', cat: 'fun', tag: 'Fun · Box Cross', code: '0;P;c;1;h;0;f;0;0t;3;0l;1;0o;2;0a;1;1b;0' }
     ];

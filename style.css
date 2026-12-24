@@ -1728,8 +1728,8 @@ body.is-ready .hero-art {
 
 @media (max-width: 460px) {
     .pill-nav a {
-        padding: 6px 9px;
-        font-size: 11px;
+        padding: 6px 8px;
+        font-size: 10.5px;
     }
 
     .orb-cta.shift-key-cta {
